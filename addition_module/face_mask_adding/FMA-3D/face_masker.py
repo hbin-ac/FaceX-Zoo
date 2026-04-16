@@ -28,7 +28,7 @@ class PRN:
         self.face_ind = np.loadtxt('Data/uv-data/face_ind.txt').astype(np.int32)
         self.triangles = np.loadtxt('Data/uv-data/triangles.txt').astype(np.int32)
         self.net = PRNet(3, 3)
-        state_dict = torch.load(model_path)
+        state_dict = torch.load(model_path, weights_only=True)
         self.net.load_state_dict(state_dict)
         self.net.eval()
         if torch.cuda.is_available():

@@ -24,7 +24,7 @@ class ModelLoader:
         Returns:
             model(object): initialized model.
         """
-        self.model.load_state_dict(torch.load(model_path)['state_dict'], strict=True) 
+        self.model.load_state_dict(torch.load(model_path, weights_only=True)['state_dict'], strict=True) 
         model = torch.nn.DataParallel(self.model).cuda()
         return model
 
@@ -38,7 +38,7 @@ class ModelLoader:
             model(object): initialized model.
         """
         model_dict = self.model.state_dict()
-        pretrained_dict = torch.load(model_path)['state_dict']
+        pretrained_dict = torch.load(model_path, weights_only=True)['state_dict']
         #pretrained_dict = torch.load(model_path) 
         new_pretrained_dict = {}
         for k in model_dict:

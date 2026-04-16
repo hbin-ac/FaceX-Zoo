@@ -108,8 +108,8 @@ def train(conf):
     model = FaceModel(backbone_factory, head_factory)
     ori_epoch = 0
     if conf.resume:
-        ori_epoch = torch.load(args.pretrain_model)['epoch'] + 1
-        state_dict = torch.load(args.pretrain_model)['state_dict']
+        ori_epoch = torch.load(args.pretrain_model, weights_only=True)['epoch'] + 1
+        state_dict = torch.load(args.pretrain_model, weights_only=True)['state_dict']
         model.load_state_dict(state_dict)
     model = torch.nn.DataParallel(model).cuda()
     parameters = [p for p in model.parameters() if p.requires_grad]
