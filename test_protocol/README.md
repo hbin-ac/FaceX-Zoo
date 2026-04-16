@@ -61,7 +61,7 @@ is_aug = False
 image_name2template_name_file = '' #the path of facescrub2template_name.txt  
 face_root = '' #the root directory for facescrub.  
 face_info_file = '' #the path of facescrub_face_info.txt  
-masked_face_root: '' #the target root to save the masked facescrub.
+masked_face_root = '' #the target root to save the masked facescrub.
 ```
 Download these two files firstly: [facescrub2template_name.txt](../data/files/facescrub2template_name.txt), [facescrub_face_info.txt](../data/files/facescrub_face_info.txt). 
 
@@ -83,4 +83,4 @@ Note:
 2)In order to evaluate the accuracy of two ensembled models (by concatenating features), you should first concatenate the features of two models by [feat_concat.py](utils/feat_concat.py), and then set 'is_concat' in [test_megaface.sh](test_megaface.sh) to 1.  
 
 ## More tips
-* Please make sure that the 'model_loader.load_model()' can load your model successfully. Otherwise you should implement your 'load_model()' method in [model_loader.py](utils/model_loader.py).  
+* Please make sure that the 'model_loader.load_model()' can load your model successfully. Otherwise you should implement your 'load_model()' method in [model_loader.py](utils/model_loader.py).    

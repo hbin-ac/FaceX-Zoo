@@ -55,7 +55,7 @@ class PRN:
         cropped_image = warp(image, tform.inverse, output_shape=(self.resolution, self.resolution))
         cropped_image = np.transpose(cropped_image[np.newaxis, :,:,:], (0, 3, 1, 2)).astype(np.float32)
         cropped_image = torch.from_numpy(cropped_image)
-        if torch.cuda.is_available:
+        if torch.cuda.is_available():
             cropped_image = cropped_image.cuda()
         cropped_pos = self.net(cropped_image)
         cropped_pos = cropped_pos.cpu().detach().numpy()
@@ -156,7 +156,8 @@ class FaceMasker:
         new_colors = self.prn.get_colors_from_texture(new_texture)
         new_image = mesh.render.render_colors(vertices, self.prn.triangles, new_colors, h, w, c = 3)
         new_image = image * (1 - face_mask[:, :, np.newaxis]) + new_image * face_mask[:, :, np.newaxis]
-        new_image = np.clip(new_image, -1, 1) #must clip to (-1, 1)!
+        new_image = np.clip(new_image, 0, 1) #must clip to (0, 1)!
+        new_image = (new_image * 255).astype(np.uint8)
         imsave(masked_face_path, new_image) 
 
     def get_vertices(self, face_lms, image):

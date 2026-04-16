@@ -30,7 +30,7 @@ if __name__ == '__main__':
                       help = 'The path for feature save.')
     args = conf.parse_args()
     with open(args.data_conf_file) as f:
-        data_conf = yaml.load(f)['megaface']
+        data_conf = yaml.safe_load(f)['megaface']
         croped_face_folder = data_conf['croped_face_folder']
         image_list_file = data_conf['image_list_file']
         megaface_mask = data_conf['megaface-mask']
