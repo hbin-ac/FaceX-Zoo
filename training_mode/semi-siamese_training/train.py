@@ -109,7 +109,7 @@ def train(conf):
     optimizer = optim.SGD(probe_net.parameters(), lr=conf.lr, momentum=conf.momentum, weight_decay=5e-4)
     lr_schedule = optim.lr_scheduler.MultiStepLR(optimizer, milestones=conf.milestones, gamma=0.1)
     if conf.resume:
-        probe_net.load_state_dict(torch.load(args.pretrain_model))
+        probe_net.load_state_dict(torch.load(args.pretrain_model, weights_only=True))
     moving_average(probe_net, gallery_net, 0)
     probe_net.train()
     gallery_net.eval().apply(train_BN)    

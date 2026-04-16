@@ -29,7 +29,7 @@ if __name__ == '__main__':
     data_loader = DataLoader(CommonTestDataset(croped_face_folder, image_list_file), batch_size=10240, num_workers=4, shuffle=False)
     model = MobileFaceNet(512, 7, 7)
     model_dict = model.state_dict()
-    pretrained_dict = torch.load(model_path)['state_dict']
+    pretrained_dict = torch.load(model_path, weights_only=True)['state_dict']
     new_pretrained_dict = {}
     for k in model_dict:
         new_pretrained_dict[k] = pretrained_dict['feat_net.'+k]
