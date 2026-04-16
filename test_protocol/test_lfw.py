@@ -38,7 +38,7 @@ if __name__ == '__main__':
     args = conf.parse_args()
     # parse config.
     with open(args.data_conf_file) as f:
-        data_conf = yaml.load(f)[args.test_set]
+        data_conf = yaml.safe_load(f)[args.test_set]
         pairs_file_path = data_conf['pairs_file_path']
         croped_face_folder = data_conf['croped_face_folder']
         image_list_file_path = data_conf['image_list_file_path']
